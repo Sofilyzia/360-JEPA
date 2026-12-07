@@ -25,7 +25,7 @@ function paint() {
   const ew=Math.min(w,h*2), eh=ew/2, ex=(w-ew)/2, ey=(h-eh)/2;
   if (!mapping) {
     mapping=new Int32Array(w*h);
-    const radius=h*.44*view.zoom;
+    const radius=Math.min(w,h)*.48*view.zoom;
     const focal=.5*h/Math.tan((74/view.zoom)*Math.PI/360);
     const sp=Math.sin(view.pitch), cp=Math.cos(view.pitch);
     const width=texture.width, height=texture.height;
@@ -78,6 +78,7 @@ async function changeTexture(){
 }
 function setMode(mode){
   view.mode=mode;
+  canvas.dataset.mode=mode;
   for(const button of modes)button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
   hint.textContent=mode==="erp"?"Full equirectangular panorama (ERP). Click a point to look in that direction.":mode==="sphere"?"Drag to spin the sphere. Scroll to zoom. Click to unfold the full panorama.":"Drag to look around. Scroll to change the field of view. Click to unfold the panorama.";
   redraw();
