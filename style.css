@@ -80,10 +80,15 @@ figcaption{font-size:16px;line-height:1.65;color:#374151;padding-top:12px}.outco
 .comparison-case a,.comparison-case img{display:block;width:100%;height:auto}
 .comparison-case a{cursor:zoom-in}
 .drag-hint{text-align:center;font-size:15px;color:#50565e}
-.diagonal{--center:50%;--top:57%;--bottom:43%;position:relative;aspect-ratio:2;overflow:hidden;border-radius:4px}
-.diagonal img,.diagonal .seam,.diagonal input{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.diagonal .ours{clip-path:polygon(0 0,var(--top) 0,var(--bottom) 100%,0 100%)}
-.diagonal .seam{pointer-events:none;stroke:white;stroke-width:3;filter:drop-shadow(0 0 2px #333)}
-.diagonal .grip{position:absolute;left:clamp(17px,var(--center),calc(100% - 17px));top:50%;transform:translate(-50%,-50%);border-radius:50%;background:white;color:#23263b;width:34px;line-height:34px;text-align:center;font-weight:800;box-shadow:0 1px 6px #0005;pointer-events:none}
-.diagonal input{opacity:0;cursor:ew-resize;touch-action:pan-y}
-.diagonal:focus-within{outline:3px solid #0055aa;outline-offset:3px}
+
+.view-controls{display:flex;justify-content:space-between;gap:12px;margin:6px 0 9px}
+.view-controls label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.view-controls select{font:inherit;color:#23263b;background:white;border:1px solid #a9b2bc;border-radius:5px;padding:5px}
+.vertical-wipe{--split:50%;position:relative;aspect-ratio:2;overflow:hidden;border-radius:4px}
+.vertical-wipe img,.vertical-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.vertical-wipe [data-view=left]{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.vertical-wipe .seam{position:absolute;top:0;bottom:0;left:var(--split);width:3px;background:white;transform:translateX(-50%);box-shadow:0 0 3px #333;pointer-events:none}
+.vertical-wipe .seam b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:white;color:#23263b;width:34px;line-height:34px;text-align:center;box-shadow:0 1px 6px #0005}
+.vertical-wipe input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.vertical-wipe:focus-within{outline:3px solid #0055aa;outline-offset:3px}
+@media(max-width:450px){.view-controls label{display:grid;gap:2px}}

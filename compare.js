@@ -1,17 +1,17 @@
-function updateDivider(slider) {
-  const panel = slider.parentElement;
-  const center = Number(slider.value);
-  const slant = Math.min(7, center, 100 - center);
-  const top = center + slant;
-  const bottom = center - slant;
-  panel.style.setProperty("--center", center + "%");
-  panel.style.setProperty("--top", top + "%");
-  panel.style.setProperty("--bottom", bottom + "%");
-  const line = panel.querySelector("line");
-  line.setAttribute("x1", top);
-  line.setAttribute("x2", bottom);
-}
-for (const slider of document.querySelectorAll(".diagonal input")) {
-  updateDivider(slider);
-  slider.addEventListener("input", () => updateDivider(slider));
+for (const card of document.querySelectorAll(".comparison-case")) {
+  const panel = card.querySelector(".vertical-wipe");
+  const scene = card.querySelector("h4").textContent;
+  for (const select of card.querySelectorAll("select[data-side]")) {
+    const image = panel.querySelector('[data-view="' + select.dataset.side + '"]');
+    const updateImage = () => {
+      image.src = select.value;
+      image.alt = select.selectedOptions[0].textContent + " prediction for " + scene;
+    };
+    select.addEventListener("change", updateImage);
+    updateImage();
+  }
+  const slider = panel.querySelector("input");
+  const moveDivider = () => panel.style.setProperty("--split", slider.value + "%");
+  slider.addEventListener("input", moveDivider);
+  moveDivider();
 }
