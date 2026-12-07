@@ -1,3 +1,31 @@
+const movingPanels = new Map();
+const visiblePanels = new Set();
+const sliderMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let sweepTimer;
+function updateSweep(){
+  clearInterval(sweepTimer);
+  if(!visiblePanels.size || document.hidden || sliderMotion.matches)return;
+  let last=performance.now();
+  sweepTimer=setInterval(()=>{
+    const now=performance.now(),dt=Math.min(100,now-last);
+    last=now;
+    for(const panel of visiblePanels){
+      const item=movingPanels.get(panel);
+      item.phase+=dt*Math.PI/6000;
+      item.slider.value=(50+38*Math.sin(item.phase)).toFixed(1);
+      item.update();
+    }
+  },40);
+}
+const sweepObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting && movingPanels.has(entry.target))visiblePanels.add(entry.target);
+    else visiblePanels.delete(entry.target);
+  }
+  updateSweep();
+});
+document.addEventListener("visibilitychange",updateSweep);
+sliderMotion.addEventListener("change",updateSweep);
 for (const card of document.querySelectorAll(".comparison-case")) {
   const panel = card.querySelector(".vertical-wipe");
   const scene = card.querySelector("h4").textContent;
@@ -14,7 +42,12 @@ for (const card of document.querySelectorAll(".comparison-case")) {
   }
   const slider = panel.querySelector("input");
   const moveDivider = () => panel.style.setProperty("--split", slider.value + "%");
-  slider.addEventListener("input", moveDivider);
+  movingPanels.set(panel,{slider,update:moveDivider,phase:0});
+  sweepObserver.observe(panel);
+  function stopSweep(){
+    movingPanels.delete(panel);visiblePanels.delete(panel);sweepObserver.unobserve(panel);updateSweep();
+  }
+  slider.addEventListener("input",()=>{stopSweep();moveDivider();});
   let dragging = null;
   const moveToPointer = (event) => {
     const bounds = panel.getBoundingClientRect();
@@ -24,6 +57,7 @@ for (const card of document.querySelectorAll(".comparison-case")) {
   };
   slider.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
+    stopSweep();
     event.preventDefault();
     slider.focus({preventScroll: true});
     dragging = event.pointerId;

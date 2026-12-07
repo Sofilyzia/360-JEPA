@@ -3,7 +3,8 @@ const context = canvas.getContext("2d");
 const layer = document.querySelector("#layer");
 const encoder = document.querySelector("#encoder");
 const hint = document.querySelector("#explorer-hint");
-const modes = [...document.querySelectorAll("[data-mode]")];
+const modes = [...document.querySelectorAll("button[data-mode]")];
+const sceneChoice = document.querySelector("#explorer-scene");
 const textures = new Map();
 const view = {mode:"sphere", yaw:0, pitch:0, zoom:1};
 let texture, activeSource, scheduled = false, mapping, frame;
@@ -46,14 +47,19 @@ function paint() {
         }else{
           const length=Math.sqrt(1+r);a/=length;b/=length;c/=length;
         }
-        u=wrap(.5+(view.yaw+Math.atan2(a,cp*c-sp*b))/(2*Math.PI));
+        u=wrap(.5+Math.atan2(a,cp*c-sp*b)/(2*Math.PI));
         v=.5-Math.asin(clamp(cp*b+sp*c,-1,1))/Math.PI;
       }
       mapping[index]=Math.min(height-1,Math.floor(v*height))*width+Math.min(width-1,Math.floor(u*width));
     }
   }
   const dest=new Uint32Array(frame.data.buffer);
-  for(let i=0;i<dest.length;i++)dest[i]=mapping[i]<0?0:texture.pixels[mapping[i]];
+  const width=texture.width;
+  const shift=view.mode==="erp"?0:Math.round(wrap(view.yaw/(2*Math.PI))*width)%width;
+  for(let i=0;i<dest.length;i++){
+    const index=mapping[i];
+    dest[i]=index<0?0:texture.pixels[index+shift-(index%width+shift>=width?width:0)];
+  }
   context.putImageData(frame,0,0);
   if(view.mode==="erp"){
     const x=ex+ew*wrap(.5+view.yaw/(2*Math.PI)),y=ey+eh*(.5-view.pitch/Math.PI);
@@ -63,7 +69,7 @@ function paint() {
 }
 async function changeTexture(){
   const rgb=layer.value==="rgb";
-  const key=rgb?"rgb":encoder.value+"-"+layer.value;
+  const key=sceneChoice.value+(rgb?"rgb":encoder.value+"-"+layer.value);
   activeSource=key;
   try{
     if(!textures.has(key)){
@@ -80,17 +86,43 @@ function setMode(mode){
   view.mode=mode;
   canvas.dataset.mode=mode;
   for(const button of modes)button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
-  hint.textContent=mode==="erp"?"Full equirectangular panorama (ERP). Click a point to look in that direction.":mode==="sphere"?"Drag to spin the sphere. Scroll to zoom. Click to unfold the full panorama.":"Drag to look around. Scroll to change the field of view. Click to unfold the panorama.";
+  hint.textContent=mode==="erp"?"Full equirectangular panorama (ERP). Click a point to look in that direction.":mode==="sphere"?"Click to pause, drag to rotate, or scroll to zoom. Click the paused sphere to unfold it. Click outside to reset.":"Drag to look around. Scroll to change the field of view. Click to unfold the panorama.";
   redraw();
 }
 function zoom(factor){view.zoom=clamp(view.zoom*factor,.7,2.25);redraw();}
-for(const button of modes)button.onclick=()=>setMode(button.dataset.mode);
-layer.onchange=encoder.onchange=changeTexture;
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let rotating=true, onScreen=false, spinTimer=0;
+function updateSpin(){
+  clearInterval(spinTimer);
+  if(!rotating || !onScreen || document.hidden || reducedMotion.matches || view.mode!=="sphere")return;
+  let last=performance.now();
+  spinTimer=setInterval(()=>{
+    const now=performance.now();
+    view.yaw+=Math.min(100,now-last)*.00014;
+    last=now;
+    redraw(false);
+  },40);
+}
+function pauseSpin(){rotating=false;updateSpin();}
+new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;updateSpin();}).observe(canvas);
+document.addEventListener("visibilitychange",updateSpin);
+reducedMotion.addEventListener("change",updateSpin);
+function resetSphere(){
+  Object.assign(view,{yaw:0,pitch:0,zoom:1});
+  setMode("sphere");rotating=true;updateSpin();
+}
+document.addEventListener("click",e=>{
+  if(!rotating && !e.target.closest("#panorama,.explorer-bar"))resetSphere();
+});
+for(const button of modes)button.onclick=()=>{pauseSpin();setMode(button.dataset.mode);};
+sceneChoice.onchange=()=>{resetSphere();changeTexture();};
+layer.onchange=encoder.onchange=()=>{pauseSpin();changeTexture();};
 let drag=null;
 canvas.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
-  canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:view.yaw,pitch:view.pitch,moved:false};
+  const wasSpinning=rotating && !reducedMotion.matches;
+  pauseSpin();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+  drag={wasSpinning,id:e.pointerId,x:e.clientX,y:e.clientY,yaw:view.yaw,pitch:view.pitch,moved:false};
 };
 canvas.onpointermove=e=>{
   if(!drag||drag.id!==e.pointerId)return;
@@ -102,7 +134,7 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerup=e=>{
   if(!drag||drag.id!==e.pointerId)return;
-  if(!drag.moved){
+  if(!drag.moved && !drag.wasSpinning){
     if(view.mode==="erp"){
       const r=canvas.getBoundingClientRect(),w=Math.min(r.width,r.height*2),h=w/2;
       const u=(e.clientX-r.left-(r.width-w)/2)/w,v=(e.clientY-r.top-(r.height-h)/2)/h;
@@ -112,7 +144,7 @@ canvas.onpointerup=e=>{
   drag=null;
 };
 canvas.onlostpointercapture=()=>{drag=null;};
-canvas.addEventListener("wheel",e=>{if(view.mode==="erp")return;e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0015));},{passive:false});
+canvas.addEventListener("wheel",e=>{if(view.mode==="erp")return;e.preventDefault();pauseSpin();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0015));},{passive:false});
 canvas.onkeydown=e=>{
   const step=.12;
   switch(e.key){
@@ -122,7 +154,7 @@ canvas.onkeydown=e=>{
     case "+":case "=":zoom(1.15);break; case "-":zoom(1/1.15);break;
     case "Enter":setMode(view.mode==="erp"?"sphere":"erp");break;default:return;
   }
-  e.preventDefault();redraw();
+  e.preventDefault();pauseSpin();redraw();
 };
 new ResizeObserver(()=>redraw()).observe(canvas);
 setMode("sphere");changeTexture();
