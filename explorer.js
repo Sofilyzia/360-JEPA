@@ -6,12 +6,13 @@ const loadStatus = document.querySelector("#explorer-status");
 const modes = [...document.querySelectorAll("button[data-mode]")];
 const sceneChoice = document.querySelector("#explorer-scene");
 const textures = new Map();
-const globePitch=18*Math.PI/180;
+const globePitch=5*Math.PI/180;
+const initialYaw=()=>sceneChoice.value===""?-.95:0;
 const sphereFraction=.45;
 let sphereRenderer, rendererChecked=false;
 const cameraDistance=Math.hypot(1, .5/(sphereFraction*Math.tan(17.5*Math.PI/180)));
 const rayScale=1/Math.sqrt(cameraDistance*cameraDistance-1);
-const view = {mode:"sphere", yaw:0, pitch:globePitch, zoom:1};
+const view = {mode:"sphere", yaw:initialYaw(), pitch:globePitch, zoom:1};
 let texture, activeSource, scheduled = false, mapping, frame;
 let gains;
 const linearShade = new Uint8Array(256*256);
@@ -68,7 +69,7 @@ function paint() {
           if(gains){
             const diffuse=Math.max(0,-.65*a+.64*b+.41*c);
             const facing=clamp((cameraDistance*c-1)/Math.hypot(a,b,cameraDistance-c),0,1);
-            const gain=(.65+.35*diffuse)*(1-.22*Math.pow(1-facing,2.2));
+            const gain=(.43+.57*diffuse)*(1-.29*Math.pow(1-facing,1.65));
             gains[index]=256*Math.round(255*gain);
           }
         }else{
@@ -164,7 +165,7 @@ new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;updateSpin();
 document.addEventListener("visibilitychange",updateSpin);
 reducedMotion.addEventListener("change",updateSpin);
 function resetSphere(){
-  Object.assign(view,{yaw:0,pitch:globePitch,zoom:1});
+  Object.assign(view,{yaw:initialYaw(),pitch:globePitch,zoom:1});
   setMode("sphere");rotating=true;updateSpin();
 }
 document.addEventListener("click",e=>{

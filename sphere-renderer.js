@@ -49,8 +49,8 @@ function createSphereRenderer(target) {
     vec3 color = textureGrad(panorama, uv, dx, dy).rgb;
     if (lit) {
       float diffuse = max(dot(n, normalize(vec3(-0.65,0.64,0.41))), 0.0);
-      float rim = pow(1.0 - clamp(dot(n,-ray),0.0,1.0), 2.2);
-      color *= (0.65 + 0.35 * diffuse) * (1.0 - 0.22 * rim);
+      float rim = pow(1.0 - clamp(dot(n,-ray),0.0,1.0), 1.65);
+      color *= (0.43 + 0.57 * diffuse) * (1.0 - 0.29 * rim);
     }
     pixel = vec4(srgb(color) * coverage, coverage);
   }`);

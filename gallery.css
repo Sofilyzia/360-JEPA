@@ -56,7 +56,7 @@ main{width:min(1440px,calc(100% - 48px))}
 @media(max-width:355px){.projection{grid-column:1/-1;grid-row:1;justify-self:center}.explorer-bar label:first-child{grid-column:1/-1}}
 
 .globe-stage{position:relative;isolation:isolate}
-.globe-stage:has([data-mode="sphere"])::before{content:"";position:absolute;pointer-events:none;left:50%;bottom:-1%;width:min(48%,310px);height:4.8%;transform:translateX(-50%);background:radial-gradient(ellipse closest-side,rgba(33,42,56,.25),rgba(43,49,63,.13) 34%,rgba(56,61,70,.045) 68%,transparent)}
+.globe-stage:has([data-mode="sphere"])::before{content:"";position:absolute;pointer-events:none;left:calc(50% + 1.4%);bottom:-1.5%;width:min(49%,315px);height:5.4%;transform:translateX(-50%);background:radial-gradient(ellipse closest-side,rgba(33,42,56,.31),rgba(43,49,63,.13) 34%,rgba(56,61,70,.045) 68%,transparent)}
 .globe-stage #panorama[data-mode="sphere"]{clip-path:circle(var(--hit-radius,0px) at 50% 50%);filter:none}
 
 
