@@ -222,7 +222,13 @@ canvas.onkeydown=e=>{
   e.preventDefault();pauseSpin();redraw();
 };
 new ResizeObserver(()=>{updateSphereBounds();redraw();}).observe(canvas);
-setMode("sphere");changeTexture();
+setMode("sphere");
+const textureLoader = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  textureLoader.disconnect();
+  if (!activeSource) changeTexture();
+}, {rootMargin: "250px 0px"});
+textureLoader.observe(canvas);
 
 function refreshExpand(button,expanded){
   button.textContent=expanded?"×":"⛶";

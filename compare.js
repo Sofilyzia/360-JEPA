@@ -32,19 +32,26 @@ const sweepObserver=new IntersectionObserver(entries=>{
 });
 document.addEventListener("visibilitychange",updateSweep);
 sliderMotion.addEventListener("change",updateSweep);
+function loadComparisonImage(select) {
+  const card = select.closest(".comparison-case");
+  const image = card.querySelector('[data-view="' + select.dataset.side + '"]');
+  if (image.getAttribute("src") !== select.value) image.src = select.value;
+  const label = select.selectedOptions[0].textContent;
+  const description = label === "GT" ? "Ground truth" : label.startsWith("Input") ? label : label + " prediction";
+  image.alt = description + " for " + card.querySelector("h4").textContent;
+}
+const comparisonLoader = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.querySelectorAll("select[data-side]").forEach(loadComparisonImage);
+    comparisonLoader.unobserve(entry.target);
+  }
+}, {rootMargin: "320px 0px"});
 for (const card of document.querySelectorAll(".comparison-case")) {
   const panel = card.querySelector(".vertical-wipe");
-  const scene = card.querySelector("h4").textContent;
+  comparisonLoader.observe(card);
   for (const select of card.querySelectorAll("select[data-side]")) {
-    const image = panel.querySelector('[data-view="' + select.dataset.side + '"]');
-    const updateImage = () => {
-      image.src = select.value;
-      const label = select.selectedOptions[0].textContent;
-      const description = label === "GT" ? "Ground truth" : label.startsWith("Input") ? label : label + " prediction";
-      image.alt = description + " for " + scene;
-    };
-    select.addEventListener("change", updateImage);
-    updateImage();
+    select.addEventListener("change", () => loadComparisonImage(select));
   }
   const slider = panel.querySelector("input");
   const moveDivider = () => panel.style.setProperty("--split", slider.value + "%");
