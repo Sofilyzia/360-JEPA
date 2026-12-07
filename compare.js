@@ -1,4 +1,9 @@
 const movingPanels = new Map();
+const taskClocks = new Map();
+function followClock(item) {
+  item.slider.value = (50 + 38 * Math.sin(item.clock.phase)).toFixed(1);
+  item.update();
+}
 const visiblePanels = new Set();
 const sliderMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let sweepTimer;
@@ -9,11 +14,12 @@ function updateSweep(){
   sweepTimer=setInterval(()=>{
     const now=performance.now(),dt=Math.min(100,now-last);
     last=now;
+    const activeClocks = new Set();
+    for(const panel of visiblePanels) activeClocks.add(movingPanels.get(panel).clock);
+    for(const clock of activeClocks) clock.phase += dt * Math.PI / 6000;
     for(const panel of visiblePanels){
       const item=movingPanels.get(panel);
-      item.phase+=dt*Math.PI/6000;
-      item.slider.value=(50+38*Math.sin(item.phase)).toFixed(1);
-      item.update();
+      if (!item.paused) followClock(item);
     }
   },40);
 }
@@ -42,10 +48,13 @@ for (const card of document.querySelectorAll(".comparison-case")) {
   }
   const slider = panel.querySelector("input");
   const moveDivider = () => panel.style.setProperty("--split", slider.value + "%");
-  movingPanels.set(panel,{slider,update:moveDivider,phase:0});
+  const group = card.closest(".comparison-list");
+  if (!taskClocks.has(group)) taskClocks.set(group, {phase:0});
+  const state = {slider, update:moveDivider, clock:taskClocks.get(group), paused:false};
+  movingPanels.set(panel,state);
   sweepObserver.observe(panel);
   function stopSweep(){
-    movingPanels.delete(panel);visiblePanels.delete(panel);sweepObserver.unobserve(panel);updateSweep();
+    state.paused = true;
   }
   slider.addEventListener("input",()=>{stopSweep();moveDivider();});
   let dragging = null;
@@ -74,3 +83,13 @@ for (const card of document.querySelectorAll(".comparison-case")) {
   slider.addEventListener("lostpointercapture", () => { dragging = null; });
   moveDivider();
 }
+
+function resumeOtherDividers(event) {
+  for (const [panel, item] of movingPanels) {
+    if (!item.paused || panel.contains(event.target)) continue;
+    item.paused = false;
+    if (!sliderMotion.matches) followClock(item);
+  }
+}
+document.addEventListener("pointerdown", resumeOtherDividers, true);
+document.addEventListener("click", resumeOtherDividers);

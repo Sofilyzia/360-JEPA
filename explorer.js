@@ -61,6 +61,20 @@ function paint() {
     dest[i]=index<0?0:texture.pixels[index+shift-(index%width+shift>=width?width:0)];
   }
   context.putImageData(frame,0,0);
+  if(view.mode==="sphere"){
+    const radius=Math.min(w,h)*.48*view.zoom;
+    const cx=w/2,cy=h/2;
+    const shade=context.createRadialGradient(cx-radius*.34,cy-radius*.4,radius*.12,cx,cy,radius);
+    shade.addColorStop(0,"rgba(255,255,255,.12)");
+    shade.addColorStop(.45,"rgba(255,255,255,0)");
+    shade.addColorStop(.78,"rgba(22,29,40,.09)");
+    shade.addColorStop(1,"rgba(12,20,32,.36)");
+    context.save();
+    context.globalCompositeOperation="source-atop";
+    context.fillStyle=shade;
+    context.fillRect(0,0,w,h);
+    context.restore();
+  }
   if(view.mode==="erp"){
     const x=ex+ew*wrap(.5+view.yaw/(2*Math.PI)),y=ey+eh*(.5-view.pitch/Math.PI);
     context.beginPath();context.arc(x,y,6,0,2*Math.PI);
