@@ -56,10 +56,16 @@ main{width:min(1440px,calc(100% - 48px))}
 @media(max-width:355px){.projection{grid-column:1/-1;grid-row:1;justify-self:center}.explorer-bar label:first-child{grid-column:1/-1}}
 
 .globe-stage{position:relative;isolation:isolate}
-.globe-stage:has([data-mode="sphere"])::before{content:"";position:absolute;pointer-events:none;left:50%;bottom:0;width:min(37%,180px);height:15px;transform:translateX(-50%);background:radial-gradient(ellipse,#28334736,transparent 70%)}
+.globe-stage:has([data-mode="sphere"])::before{content:"";position:absolute;pointer-events:none;left:50%;bottom:0;width:min(42%,260px);height:20px;transform:translate(-50%,36%);background:radial-gradient(ellipse,#24314352 0%,#35435a29 32%,transparent 72%)}
 .globe-stage #panorama[data-mode="sphere"]{clip-path:circle(var(--hit-radius,0px) at 50% 50%);filter:none}
 
-.task-overview{width:100%;max-width:1320px;margin:22px auto 44px}
-.task-overview a,.task-overview img{display:block;width:100%;height:auto}
-.task-overview a{cursor:zoom-in}
-@media(max-width:650px){.task-overview{margin:16px auto 26px}}
+
+.task-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px;width:100%;max-width:1320px;margin:22px auto 44px}
+.task-overview a{display:grid;align-content:start;gap:10px;text-align:center;text-decoration:none;color:#21283a;font:700 clamp(14px,1.23vw,18px)/1.35 Mulish,Arial,sans-serif;border-radius:5px}
+.task-overview img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:contain;border-radius:4px;box-shadow:0 2px 3px #16223128,0 6px 12px -4px #16223140}
+.task-overview a:hover span,.task-overview a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.task-overview a:focus-visible{outline:2px solid #315e92;outline-offset:5px}
+.task-group section[id]{scroll-margin-top:12px}
+@media(max-width:650px){.task-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin:16px auto 26px}.task-overview a{font-size:13px;gap:6px}}
+
+.globe-stage:has([data-mode="sphere"]){filter:drop-shadow(2px 6px 5px rgb(30 42 60 / 16%))}
