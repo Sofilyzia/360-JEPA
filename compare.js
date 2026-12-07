@@ -13,5 +13,28 @@ for (const card of document.querySelectorAll(".comparison-case")) {
   const slider = panel.querySelector("input");
   const moveDivider = () => panel.style.setProperty("--split", slider.value + "%");
   slider.addEventListener("input", moveDivider);
+  let dragging = null;
+  const moveToPointer = (event) => {
+    const bounds = panel.getBoundingClientRect();
+    const fraction = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    slider.value = (fraction * 100).toFixed(1);
+    moveDivider();
+  };
+  slider.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    slider.focus({preventScroll: true});
+    dragging = event.pointerId;
+    slider.setPointerCapture(dragging);
+    moveToPointer(event);
+  });
+  slider.addEventListener("pointermove", (event) => {
+    if (event.pointerId === dragging) moveToPointer(event);
+  });
+  slider.addEventListener("pointerup", (event) => {
+    if (event.pointerId === dragging) moveToPointer(event);
+    if (slider.hasPointerCapture(event.pointerId)) slider.releasePointerCapture(event.pointerId);
+  });
+  slider.addEventListener("lostpointercapture", () => { dragging = null; });
   moveDivider();
 }
