@@ -6,14 +6,9 @@
 <nav class="links" aria-label="Project resources">
 <button type="button" class="resource-placeholder" title="Paper has not been released" aria-label="Paper (not yet released)" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Paper</span></button>
 <a href="https://github.com/Sofilyzia/360-JEPA"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.97.72.77 1.15 1.77 1.15 2.99 0 4.3-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span>Code</span></a>
-<a href="#teaser"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.2-8.3L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg><span>TL;DR</span></a>
+<a href="#explorer"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.2-8.3L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg><span>TL;DR</span></a>
 </nav>
 </header>
-<figure id="teaser" class="teaser">
-<figcaption><h2>One Panoramic Encoder. Diverse Visual Tasks.</h2></figcaption>
-<img src="assets/panorama-teaser.webp" width="1600" height="480" alt="A living room shown across aligned RGB, semantic, depth and surface-normal views." fetchpriority="high">
-<div class="teaser-key"><span>Input RGB</span><span>Semantics</span><span>Depth</span><span>Surface normals</span></div>
-</figure>
 <section class="explorer" id="explorer"><h2>Interactive 360° Explorer</h2>
 <div class="explorer-bar"><label>Scene <select id="explorer-scene"><option value="">Living room</option><option value="kitchen/">Kitchen</option><option value="city-window/">City window</option><option value="bedroom/">Bedroom</option></select></label><div class="projection" role="group" aria-label="Projection"><button data-mode="sphere" aria-pressed="true">Sphere</button><button data-mode="inside" aria-pressed="false">Inside</button><button data-mode="erp" aria-pressed="false">Flat ERP</button></div>
 <label>View <select id="layer"><option value="rgb">RGB</option><option value="semantic">Semantic</option><option value="depth">Depth</option><option value="normal">Surface normals</option></select></label>
