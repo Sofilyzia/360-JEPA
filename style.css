@@ -48,8 +48,6 @@ figcaption{font-size:16px;line-height:1.65;color:#374151;padding-top:12px}.outco
 @media(max-width:900px){.delay-status strong{flex-basis:100%}.delay-countdown{flex:1 1 100%}.delay-count{font-size:24px;text-align:left;min-width:90px}.delay-wait-progress{max-width:180px}.delay-indicator{min-height:180px}}
 @media(max-width:650px){.authors{font-size:16px}.institutions{font-size:14px;line-height:1.85}.correspondence{font-size:13px}.section-intro>p:last-child{font-size:16px}.case-heading{flex-wrap:wrap;gap:4px 10px}h4{font-size:20px}.case-heading span{font-size:13px}figcaption{font-size:15px}.shift-status strong{font-size:16px}.shift-clock{font-size:13px}.shift-indicator p{font-size:14px}.shift-indicator{min-height:94px}.delay-status strong{font-size:16px}.delay-pipeline{font-size:13px}.delay-indicator p{font-size:14px}.delay-timing{font-size:13px}}
 
-/* Preserve space for the affiliation lines while the project is anonymous. */
-.affiliation-space{height:7.6em;font-size:14px}
 .wipe{position:relative;aspect-ratio:2;overflow:hidden;border-radius:4px;--cut:50%}
 .wipe img{display:block;width:100%;height:100%;position:absolute;inset:0}
 .wipe .input{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
@@ -59,4 +57,16 @@ figcaption{font-size:16px;line-height:1.65;color:#374151;padding-top:12px}.outco
 .wipe:focus-within{outline:3px solid #0055aa;outline-offset:3px}
 #film video{aspect-ratio:16/9}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;z-index:2;background:white}
-@media(max-width:650px){.affiliation-space{height:2em}}
+
+
+.hero{padding-top:clamp(18px,3vw,30px)}
+.hero h1{margin-bottom:12px}
+.hero h2{font-size:clamp(16px,5.5vw,34px);line-height:1.25;white-space:nowrap}
+.hero .authors{margin:14px 0 0}
+.hero .links{margin:17px 0 4px}
+@media(max-width:650px){
+  .hero h2{font-size:clamp(16px,5.5vw,25px)}
+  .hero h1{margin-bottom:8px}
+  .hero .authors{margin-top:10px}
+  .hero .links{margin-top:13px}
+}
