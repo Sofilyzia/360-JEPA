@@ -23,6 +23,7 @@ main{width:min(1440px,calc(100% - 48px))}
 /* Shared controls for the explorer and the paired panoramas. */
 .explorer-bar{gap:12px 20px;margin:16px auto 20px}
 .explorer-bar label,.view-controls label{display:grid;gap:3px;text-align:left;min-width:0;color:#536174;font-size:12px;font-weight:700;line-height:1.35}
+.explorer-bar label{text-align:center}
 .explorer-bar select,.view-controls select{
   appearance:none;box-sizing:border-box;max-width:100%;min-height:40px;
   font:650 15px/1.3 Mulish,Arial,sans-serif;color:#202a3b;
@@ -70,9 +71,9 @@ main{width:min(1440px,calc(100% - 48px))}
 
 .globe-stage:has([data-mode="sphere"]){filter:drop-shadow(2px 6px 5px rgb(30 42 60 / 16%))}
 .task-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:1040px;margin:24px auto 38px;padding:5px;background:#f4f6f9;border:1px solid #dce1e8;border-radius:12px}
-.task-nav a{display:flex;gap:10px;align-items:center;position:relative;min-height:44px;padding:8px clamp(10px,1.35vw,20px);border-radius:8px;color:#27334a;font:700 clamp(14px,1.1vw,16px)/1.35 Mulish,Arial,sans-serif;text-decoration:none}
-.task-nav .group-index{font-size:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#61728b}
-.task-nav svg{margin-left:auto;flex:none;color:#64758b}
+.task-nav a{display:flex;gap:6px;align-items:center;justify-content:center;position:relative;min-height:44px;padding:8px clamp(10px,1.35vw,20px);border-radius:8px;color:#27334a;font:700 clamp(14px,1.1vw,16px)/1.35 Mulish,Arial,sans-serif;text-decoration:none}
+.task-nav .group-index{margin-right:3px;font-size:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#61728b}
+.task-nav svg{margin-left:0;flex:none;color:#64758b}
 .task-nav a:hover,.task-nav a:focus-visible{background:white;color:#204b78;box-shadow:0 1px 4px #20344b18;text-decoration:none}
 .task-nav a:focus-visible{outline:2px solid #315e92;outline-offset:0}
 @media(max-width:650px){.task-nav{grid-template-columns:1fr;margin:20px auto 28px}.task-nav a{min-height:42px;padding-inline:14px}.task-nav a+a{border-top:1px solid #e1e5ec}}
