@@ -58,3 +58,8 @@ main{width:min(1440px,calc(100% - 48px))}
 .globe-stage{position:relative;isolation:isolate}
 .globe-stage:has([data-mode="sphere"])::before{content:"";position:absolute;pointer-events:none;left:50%;bottom:0;width:min(37%,180px);height:15px;transform:translateX(-50%);background:radial-gradient(ellipse,#28334736,transparent 70%)}
 .globe-stage #panorama[data-mode="sphere"]{clip-path:circle(var(--hit-radius,0px) at 50% 50%);filter:none}
+
+.task-overview{width:100%;max-width:1320px;margin:22px auto 44px}
+.task-overview a,.task-overview img{display:block;width:100%;height:auto}
+.task-overview a{cursor:zoom-in}
+@media(max-width:650px){.task-overview{margin:16px auto 26px}}
