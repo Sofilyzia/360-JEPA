@@ -6,7 +6,8 @@ for (const card of document.querySelectorAll(".comparison-case")) {
     const updateImage = () => {
       image.src = select.value;
       const label = select.selectedOptions[0].textContent;
-      image.alt = label === "GT" ? "Ground truth for " + scene : label + " prediction for " + scene;
+      const description = label === "GT" ? "Ground truth" : label.startsWith("Input") ? label : label + " prediction";
+      image.alt = description + " for " + scene;
     };
     select.addEventListener("change", updateImage);
     updateImage();
