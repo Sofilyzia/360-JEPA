@@ -8,6 +8,8 @@ const sceneChoice = document.querySelector("#explorer-scene");
 const textures = new Map();
 const view = {mode:"sphere", yaw:0, pitch:0, zoom:1};
 let texture, activeSource, scheduled = false, mapping, frame;
+const lighting=document.createElement("canvas");
+const lightContext=lighting.getContext("2d");
 const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
 const wrap = n => ((n % 1) + 1) % 1;
 function redraw(geometry = true) {
@@ -28,6 +30,9 @@ function paint() {
     mapping=new Int32Array(w*h);
     const radius=Math.min(w,h)*.48*view.zoom;
     const focal=.5*h/Math.tan((74/view.zoom)*Math.PI/360);
+    // Perspective rays from a camera three radii away, scaled to the projected silhouette.
+    const cameraDistance=3, rayScale=1/Math.sqrt(cameraDistance*cameraDistance-1);
+    const shade=view.mode==="sphere"?lightContext.createImageData(w,h):null;
     const sp=Math.sin(view.pitch), cp=Math.cos(view.pitch);
     const width=texture.width, height=texture.height;
     for(let y=0;y<h;y++) for(let x=0;x<w;x++){
@@ -43,7 +48,14 @@ function paint() {
         const r=a*a+b*b;
         if(globe){
           if(r>1){mapping[index]=-1;continue;}
-          c=Math.sqrt(1-r);
+          const distance=(cameraDistance-Math.sqrt(1-r))/(1+rayScale*rayScale*r);
+          a*=distance*rayScale;b*=distance*rayScale;c=cameraDistance-distance;
+          const diffuse=Math.max(0,-.52*a+.65*b+.55*c);
+          const brightness=.63+.41*diffuse+.035*Math.pow(1-c,3);
+          const offset=index*4;
+          const tone=brightness>1?255:0;
+          shade.data[offset]=shade.data[offset+1]=shade.data[offset+2]=tone;
+          shade.data[offset+3]=Math.round(255*Math.abs(1-brightness));
         }else{
           const length=Math.sqrt(1+r);a/=length;b/=length;c/=length;
         }
@@ -51,6 +63,10 @@ function paint() {
         v=.5-Math.asin(clamp(cp*b+sp*c,-1,1))/Math.PI;
       }
       mapping[index]=Math.min(height-1,Math.floor(v*height))*width+Math.min(width-1,Math.floor(u*width));
+    }
+    if(shade){
+      lighting.width=w;lighting.height=h;
+      lightContext.putImageData(shade,0,0);
     }
   }
   const dest=new Uint32Array(frame.data.buffer);
@@ -62,18 +78,7 @@ function paint() {
   }
   context.putImageData(frame,0,0);
   if(view.mode==="sphere"){
-    const radius=Math.min(w,h)*.48*view.zoom;
-    const cx=w/2,cy=h/2;
-    const shade=context.createRadialGradient(cx-radius*.34,cy-radius*.4,radius*.12,cx,cy,radius);
-    shade.addColorStop(0,"rgba(255,255,255,.12)");
-    shade.addColorStop(.45,"rgba(255,255,255,0)");
-    shade.addColorStop(.78,"rgba(22,29,40,.09)");
-    shade.addColorStop(1,"rgba(12,20,32,.36)");
-    context.save();
-    context.globalCompositeOperation="source-atop";
-    context.fillStyle=shade;
-    context.fillRect(0,0,w,h);
-    context.restore();
+    context.drawImage(lighting,0,0);
   }
   if(view.mode==="erp"){
     const x=ex+ew*wrap(.5+view.yaw/(2*Math.PI)),y=ey+eh*(.5-view.pitch/Math.PI);
@@ -85,12 +90,6 @@ async function changeTexture(){
   const rgb=layer.value==="rgb";
   const key=sceneChoice.value+(rgb?"rgb":encoder.value+"-"+layer.value);
   activeSource=key;
-  for(const button of document.querySelectorAll("[data-preview]")){
-    const preview=button.dataset.preview;
-    const img=button.querySelector("img");
-    const path="assets/explorer/"+sceneChoice.value+encoder.value+"-"+preview+".webp";
-    if(img.getAttribute("src")!==path)img.src=path;
-  }
   loadStatus.hidden=true;
   try{
     if(!textures.has(key)){
@@ -143,7 +142,7 @@ function resetSphere(){
   setMode("sphere");rotating=true;updateSpin();
 }
 document.addEventListener("click",e=>{
-  if(!rotating && !e.target.closest(".atlas-stage,.explorer-bar"))resetSphere();
+  if(!rotating && !e.target.closest("#panorama,.explorer-bar"))resetSphere();
 });
 for(const button of modes)button.onclick=()=>{pauseSpin();setMode(button.dataset.mode);};
 sceneChoice.onchange=()=>{resetSphere();changeTexture();};
@@ -188,12 +187,6 @@ canvas.onkeydown=e=>{
   e.preventDefault();pauseSpin();redraw();
 };
 new ResizeObserver(()=>{updateSphereBounds();redraw();}).observe(canvas);
-for(const button of document.querySelectorAll("[data-preview]")){
-  button.onclick=()=>{
-    layer.value=button.dataset.preview;
-    pauseSpin();setMode("sphere");changeTexture();
-  };
-}
 setMode("sphere");changeTexture();
 
 function refreshExpand(button,expanded){
