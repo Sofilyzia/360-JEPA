@@ -5,7 +5,8 @@ for (const card of document.querySelectorAll(".comparison-case")) {
     const image = panel.querySelector('[data-view="' + select.dataset.side + '"]');
     const updateImage = () => {
       image.src = select.value;
-      image.alt = select.selectedOptions[0].textContent + " prediction for " + scene;
+      const label = select.selectedOptions[0].textContent;
+      image.alt = label === "GT" ? "Ground truth for " + scene : label + " prediction for " + scene;
     };
     select.addEventListener("change", updateImage);
     updateImage();
