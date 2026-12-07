@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Side-by-side panoramic perception and restoration examples from 360-JEPA and EquiSSL."><title>360°-JEPA · Latent Prediction Is All You Need</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Interactive panoramic perception and restoration examples from 360-JEPA and EquiSSL."><title>360°-JEPA · Latent Prediction Is All You Need</title><link rel="stylesheet" href="style.css"><script src="compare.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><main id="main"><header class="hero">
 <h1><img class="project-logo" src="assets/360-JEPA-logo.svg" alt="360°-JEPA" width="2172" height="724"></h1>
 <h2>Latent Prediction Is All You Need</h2>
@@ -10,36 +10,101 @@
 </nav>
 </header>
 <nav class="task-nav" id="tasks" aria-label="Panoramic tasks"><a href="#rain">Deraining</a><a href="#fog">Dehazing</a><a href="#mixed_noise">Denoising</a><a href="#semantic">Semantic segmentation</a><a href="#tilt">Segmentation under rotation</a><a href="#depth">Depth estimation</a><a href="#normal">Surface-normal estimation</a><a href="#pose">Human pose estimation</a></nav>
+<p class="drag-hint">Drag the diagonal divider left or right to compare the two predictions.</p>
 <section id="rain"><div class="section-intro"><h3>Deraining</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Sandy roadside</h4><a href="assets/comparisons/rain-1.webp" aria-label="Open full-resolution Deraining comparison for Sandy roadside"><img width="2060" height="583" src="assets/comparisons/rain-1.webp" loading="lazy" alt="Sandy roadside, Deraining: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Roadside junction</h4><a href="assets/comparisons/rain-2.webp" aria-label="Open full-resolution Deraining comparison for Roadside junction"><img width="2060" height="583" src="assets/comparisons/rain-2.webp" loading="lazy" alt="Roadside junction, Deraining: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Sandy roadside</h4>
+<div class="diagonal"><img src="assets/rain-734-equissl.webp" alt="EquiSSL prediction for Sandy roadside" loading="lazy"><img class="ours" src="assets/rain-734-ours.webp" alt="360-JEPA prediction for Sandy roadside" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Sandy roadside"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Roadside junction</h4>
+<div class="diagonal"><img src="assets/rain-136-equissl.webp" alt="EquiSSL prediction for Roadside junction" loading="lazy"><img class="ours" src="assets/rain-136-ours.webp" alt="360-JEPA prediction for Roadside junction" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Roadside junction"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="fog"><div class="section-intro"><h3>Dehazing</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Open road</h4><a href="assets/comparisons/fog-1.webp" aria-label="Open full-resolution Dehazing comparison for Open road"><img width="2060" height="583" src="assets/comparisons/fog-1.webp" loading="lazy" alt="Open road, Dehazing: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Woodland path</h4><a href="assets/comparisons/fog-2.webp" aria-label="Open full-resolution Dehazing comparison for Woodland path"><img width="2060" height="583" src="assets/comparisons/fog-2.webp" loading="lazy" alt="Woodland path, Dehazing: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Open road</h4>
+<div class="diagonal"><img src="assets/fog-230-equissl.webp" alt="EquiSSL prediction for Open road" loading="lazy"><img class="ours" src="assets/fog-230-ours.webp" alt="360-JEPA prediction for Open road" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Open road"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Woodland path</h4>
+<div class="diagonal"><img src="assets/fog-221-equissl.webp" alt="EquiSSL prediction for Woodland path" loading="lazy"><img class="ours" src="assets/fog-221-ours.webp" alt="360-JEPA prediction for Woodland path" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Woodland path"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="mixed_noise"><div class="section-intro"><h3>Denoising</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Underpass</h4><a href="assets/comparisons/mixed_noise-1.webp" aria-label="Open full-resolution Denoising comparison for Underpass"><img width="2060" height="583" src="assets/comparisons/mixed_noise-1.webp" loading="lazy" alt="Underpass, Denoising: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Bridge cables</h4><a href="assets/comparisons/mixed_noise-2.webp" aria-label="Open full-resolution Denoising comparison for Bridge cables"><img width="2060" height="583" src="assets/comparisons/mixed_noise-2.webp" loading="lazy" alt="Bridge cables, Denoising: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Underpass</h4>
+<div class="diagonal"><img src="assets/mixed_noise-374-equissl.webp" alt="EquiSSL prediction for Underpass" loading="lazy"><img class="ours" src="assets/mixed_noise-374-ours.webp" alt="360-JEPA prediction for Underpass" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Underpass"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Bridge cables</h4>
+<div class="diagonal"><img src="assets/mixed_noise-781-equissl.webp" alt="EquiSSL prediction for Bridge cables" loading="lazy"><img class="ours" src="assets/mixed_noise-781-ours.webp" alt="360-JEPA prediction for Bridge cables" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Bridge cables"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="semantic"><div class="section-intro"><h3>Semantic segmentation</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Indoor panorama 1</h4><a href="assets/comparisons/semantic-1.webp" aria-label="Open full-resolution Semantic segmentation comparison for Indoor panorama 1"><img width="2340" height="662" src="assets/comparisons/semantic-1.webp" loading="lazy" alt="Indoor panorama 1, Semantic segmentation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Indoor panorama 2</h4><a href="assets/comparisons/semantic-2.webp" aria-label="Open full-resolution Semantic segmentation comparison for Indoor panorama 2"><img width="2340" height="662" src="assets/comparisons/semantic-2.webp" loading="lazy" alt="Indoor panorama 2, Semantic segmentation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Indoor panorama 1</h4>
+<div class="diagonal"><img src="assets/semantic-paper-1-equissl.webp" alt="EquiSSL prediction for Indoor panorama 1" loading="lazy"><img class="ours" src="assets/semantic-paper-1-ours.webp" alt="360-JEPA prediction for Indoor panorama 1" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 1"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Indoor panorama 2</h4>
+<div class="diagonal"><img src="assets/semantic-paper-2-equissl.webp" alt="EquiSSL prediction for Indoor panorama 2" loading="lazy"><img class="ours" src="assets/semantic-paper-2-ours.webp" alt="360-JEPA prediction for Indoor panorama 2" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 2"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="tilt"><div class="section-intro"><h3>Segmentation under rotation</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Indoor panorama 1</h4><a href="assets/comparisons/tilt-1.webp" aria-label="Open full-resolution Segmentation under rotation comparison for Indoor panorama 1"><img width="2340" height="662" src="assets/comparisons/tilt-1.webp" loading="lazy" alt="Indoor panorama 1, Segmentation under rotation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Indoor panorama 2</h4><a href="assets/comparisons/tilt-2.webp" aria-label="Open full-resolution Segmentation under rotation comparison for Indoor panorama 2"><img width="2340" height="662" src="assets/comparisons/tilt-2.webp" loading="lazy" alt="Indoor panorama 2, Segmentation under rotation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Indoor panorama 1</h4>
+<div class="diagonal"><img src="assets/tilt-paper-1-equissl.webp" alt="EquiSSL prediction for Indoor panorama 1" loading="lazy"><img class="ours" src="assets/tilt-paper-1-ours.webp" alt="360-JEPA prediction for Indoor panorama 1" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 1"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Indoor panorama 2</h4>
+<div class="diagonal"><img src="assets/tilt-paper-2-equissl.webp" alt="EquiSSL prediction for Indoor panorama 2" loading="lazy"><img class="ours" src="assets/tilt-paper-2-ours.webp" alt="360-JEPA prediction for Indoor panorama 2" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 2"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="depth"><div class="section-intro"><h3>Depth estimation</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Indoor panorama 1</h4><a href="assets/comparisons/depth-1.webp" aria-label="Open full-resolution Depth estimation comparison for Indoor panorama 1"><img width="2340" height="662" src="assets/comparisons/depth-1.webp" loading="lazy" alt="Indoor panorama 1, Depth estimation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Indoor panorama 2</h4><a href="assets/comparisons/depth-2.webp" aria-label="Open full-resolution Depth estimation comparison for Indoor panorama 2"><img width="2340" height="662" src="assets/comparisons/depth-2.webp" loading="lazy" alt="Indoor panorama 2, Depth estimation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Indoor panorama 1</h4>
+<div class="diagonal"><img src="assets/depth-paper-1-equissl.webp" alt="EquiSSL prediction for Indoor panorama 1" loading="lazy"><img class="ours" src="assets/depth-paper-1-ours.webp" alt="360-JEPA prediction for Indoor panorama 1" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 1"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Indoor panorama 2</h4>
+<div class="diagonal"><img src="assets/depth-paper-2-equissl.webp" alt="EquiSSL prediction for Indoor panorama 2" loading="lazy"><img class="ours" src="assets/depth-paper-2-ours.webp" alt="360-JEPA prediction for Indoor panorama 2" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 2"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="normal"><div class="section-intro"><h3>Surface-normal estimation</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Indoor panorama 1</h4><a href="assets/comparisons/normal-1.webp" aria-label="Open full-resolution Surface-normal estimation comparison for Indoor panorama 1"><img width="2340" height="662" src="assets/comparisons/normal-1.webp" loading="lazy" alt="Indoor panorama 1, Surface-normal estimation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Indoor panorama 2</h4><a href="assets/comparisons/normal-2.webp" aria-label="Open full-resolution Surface-normal estimation comparison for Indoor panorama 2"><img width="2340" height="662" src="assets/comparisons/normal-2.webp" loading="lazy" alt="Indoor panorama 2, Surface-normal estimation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Indoor panorama 1</h4>
+<div class="diagonal"><img src="assets/normal-paper-1-equissl.webp" alt="EquiSSL prediction for Indoor panorama 1" loading="lazy"><img class="ours" src="assets/normal-paper-1-ours.webp" alt="360-JEPA prediction for Indoor panorama 1" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 1"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Indoor panorama 2</h4>
+<div class="diagonal"><img src="assets/normal-paper-2-equissl.webp" alt="EquiSSL prediction for Indoor panorama 2" loading="lazy"><img class="ours" src="assets/normal-paper-2-ours.webp" alt="360-JEPA prediction for Indoor panorama 2" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 2"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <section id="pose"><div class="section-intro"><h3>Human pose estimation</h3></div><div class="comparison-list">
-<figure class="comparison-case"><h4>Indoor panorama 1</h4><a href="assets/comparisons/pose-1.webp" aria-label="Open full-resolution Human pose estimation comparison for Indoor panorama 1"><img width="2340" height="662" src="assets/comparisons/pose-1.webp" loading="lazy" alt="Indoor panorama 1, Human pose estimation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
-<figure class="comparison-case"><h4>Indoor panorama 2</h4><a href="assets/comparisons/pose-2.webp" aria-label="Open full-resolution Human pose estimation comparison for Indoor panorama 2"><img width="2340" height="662" src="assets/comparisons/pose-2.webp" loading="lazy" alt="Indoor panorama 2, Human pose estimation: 360-JEPA on the left and EquiSSL on the right."></a></figure>
+<figure class="comparison-case"><h4>Indoor panorama 1</h4>
+<div class="diagonal"><img src="assets/pose-paper-1-equissl.webp" alt="EquiSSL prediction for Indoor panorama 1" loading="lazy"><img class="ours" src="assets/pose-paper-1-ours.webp" alt="360-JEPA prediction for Indoor panorama 1" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 1"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
+<figure class="comparison-case"><h4>Indoor panorama 2</h4>
+<div class="diagonal"><img src="assets/pose-paper-2-equissl.webp" alt="EquiSSL prediction for Indoor panorama 2" loading="lazy"><img class="ours" src="assets/pose-paper-2-ours.webp" alt="360-JEPA prediction for Indoor panorama 2" loading="lazy">
+<svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="57" y1="0" x2="43" y2="100" vector-effect="non-scaling-stroke"/></svg>
+<span class="grip" aria-hidden="true">‹ ›</span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="Reveal 360-JEPA prediction for Indoor panorama 2"></div>
+<figcaption class="model-key"><span>360-JEPA</span><span>EquiSSL</span></figcaption></figure>
 </div></section>
 <footer><p>360°-JEPA</p><a href="#main">Back to top</a></footer></main></body></html>
