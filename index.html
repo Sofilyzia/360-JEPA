@@ -1,14 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="Explore panoramic video, semantic segmentation and depth visualizations from 360°-JEPA."><title>360°-JEPA · Latent Prediction Is All You Need</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><main id="main"><header class="hero">
 <h1><img class="project-logo" src="assets/360-JEPA-logo.svg" alt="360°-JEPA" width="2172" height="724"></h1>
-<h2>Latent Prediction Is All You Need</h2>
-
-<nav class="links" aria-label="Project resources">
-<a href="#film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><span>Video</span></a>
-<a href="#compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 3v18"/></svg><span>Compare</span></a></nav>
+<h2>Latent Prediction <br>Is All You Need</h2>
+<p class="authors"><span>Anonymous authors</span></p>
+<div class="affiliation-space" aria-hidden="true"></div>
+<nav class="links" aria-label="Project resources"><a href="#film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><span>Video</span></a>
+<a href="#compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 3v18"/></svg><span>Gallery</span></a>
+<a href="https://github.com/Sofilyzia/360-JEPA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg><span>GitHub</span></a></nav>
 </header>
-<figure id="film" class="film"><video src="assets/window.mp4" poster="assets/poster.jpg" controls muted loop playsinline preload="metadata" aria-label="A window in 360 degrees. Panorama, segmentation after rotation, depth, and a reconstructed point cloud."></video><figcaption><strong>A window in 360°</strong><span>One training panorama · 15 seconds</span></figcaption></figure>
-<section id="compare"><h2>Compare panoramic predictions</h2><p>Drag the divider across a window or doorway to compare the input panorama with its predicted segmentation or depth.</p>
-<div class="controls"><label>Scene<select id="room"><option value="70">Curved window</option><option value="292">Stone interior</option></select></label><label>Task<select id="task"><option value="seg">Semantic segmentation</option><option value="depth">Metric depth</option></select></label></div>
-<div id="stage" class="stage"><img id="right" src="assets/70-ours-seg.webp" alt="360°-JEPA semantic prediction"><img id="left" src="assets/70-rgb-input.webp" alt="Input panorama"><span class="tag l" id="leftLabel">Input RGB</span><span class="tag r" id="rightLabel">360°-JEPA</span><div class="line"><span>‹ ›</span></div><input type="range" id="divider" value="50" min="0" max="100" step=".1" aria-label="Comparison divider position"></div>
-<p class="caption" id="caption">Structured3D · downstream training example</p></section></main><footer><b>360°-JEPA</b><a href="#main">Back to top ↑</a></footer></body></html>
+<section id="compare"><div class="section-intro"><h3>Semantic segmentation</h3><p>Drag the divider to compare each panorama with its predicted semantic regions.</p></div><div class="grid">
+<figure class="case"><div class="case-heading"><h4>Curved window</h4><span>Structured3D</span></div>
+<div class="wipe"><img src="assets/70-ours-seg.webp" alt="Curved window, semantic segmentation prediction"><img class="input" src="assets/70-rgb-input.webp" alt="Curved window, input panorama"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Curved window, semantic segmentation comparison position"></div>
+<figcaption>Input panorama · Semantic segmentation prediction</figcaption></figure>
+<figure class="case"><div class="case-heading"><h4>Stone interior</h4><span>Structured3D</span></div>
+<div class="wipe"><img src="assets/292-ours-seg.webp" alt="Stone interior, semantic segmentation prediction"><img class="input" src="assets/292-rgb-input.webp" alt="Stone interior, input panorama"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Stone interior, semantic segmentation comparison position"></div>
+<figcaption>Input panorama · Semantic segmentation prediction</figcaption></figure>
+</div></section>
+<section id="depth"><div class="section-intro"><h3>Depth estimation</h3><p>Drag the divider to compare each panorama with its predicted depth. Warmer colors indicate nearer surfaces.</p></div><div class="grid">
+<figure class="case"><div class="case-heading"><h4>Curved window</h4><span>Structured3D</span></div>
+<div class="wipe"><img src="assets/70-ours-depth.webp" alt="Curved window, depth estimation prediction"><img class="input" src="assets/70-rgb-input.webp" alt="Curved window, input panorama"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Curved window, depth estimation comparison position"></div>
+<figcaption>Input panorama · Depth estimation prediction</figcaption></figure>
+<figure class="case"><div class="case-heading"><h4>Stone interior</h4><span>Structured3D</span></div>
+<div class="wipe"><img src="assets/292-ours-depth.webp" alt="Stone interior, depth estimation prediction"><img class="input" src="assets/292-rgb-input.webp" alt="Stone interior, input panorama"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Stone interior, depth estimation comparison position"></div>
+<figcaption>Input panorama · Depth estimation prediction</figcaption></figure>
+</div></section>
+<section id="film"><div class="section-intro"><h3>A window in 360°</h3><p>Follow one training panorama through a camera rotation, depth prediction and point-cloud reconstruction.</p></div><figure><video src="assets/window.mp4" poster="assets/poster.jpg" controls muted loop playsinline preload="metadata"></video><figcaption>One training panorama · 15 seconds</figcaption></figure></section>
+<footer><p>360°-JEPA</p><a href="#main">Back to top</a></footer></main></body></html>
