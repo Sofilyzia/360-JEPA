@@ -85,6 +85,12 @@ async function changeTexture(){
   const rgb=layer.value==="rgb";
   const key=sceneChoice.value+(rgb?"rgb":encoder.value+"-"+layer.value);
   activeSource=key;
+  for(const button of document.querySelectorAll("[data-preview]")){
+    const preview=button.dataset.preview;
+    const img=button.querySelector("img");
+    const path="assets/explorer/"+sceneChoice.value+encoder.value+"-"+preview+".webp";
+    if(img.getAttribute("src")!==path)img.src=path;
+  }
   loadStatus.hidden=true;
   try{
     if(!textures.has(key)){
@@ -97,13 +103,24 @@ async function changeTexture(){
     if(activeSource===key){texture=textures.get(key);redraw(false);}
   }catch{if(activeSource===key){loadStatus.textContent="This panorama could not be loaded. Please reload the page.";loadStatus.hidden=false;}}
 }
+function updateSphereBounds(){
+  const radius=Math.min(canvas.clientWidth,canvas.clientHeight)*.48*view.zoom;
+  canvas.style.setProperty("--hit-radius",radius+"px");
+}
+function hitsPanorama(e){
+  if(view.mode!=="sphere")return true;
+  const r=canvas.getBoundingClientRect();
+  return Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<=Math.min(r.width,r.height)*.48*view.zoom;
+}
 function setMode(mode){
+  if(mode==="sphere" && view.mode!=="sphere")view.zoom=1;
   view.mode=mode;
   canvas.dataset.mode=mode;
+  updateSphereBounds();
   for(const button of modes)button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
   redraw();
 }
-function zoom(factor){view.zoom=clamp(view.zoom*factor,.7,2.25);redraw();}
+function zoom(factor){view.zoom=clamp(view.zoom*factor,.7,2.25);updateSphereBounds();redraw();}
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
 let rotating=true, onScreen=false, spinTimer=0;
 function updateSpin(){
@@ -126,14 +143,14 @@ function resetSphere(){
   setMode("sphere");rotating=true;updateSpin();
 }
 document.addEventListener("click",e=>{
-  if(!rotating && !e.target.closest("#panorama,.explorer-bar"))resetSphere();
+  if(!rotating && !e.target.closest(".atlas-stage,.explorer-bar"))resetSphere();
 });
 for(const button of modes)button.onclick=()=>{pauseSpin();setMode(button.dataset.mode);};
 sceneChoice.onchange=()=>{resetSphere();changeTexture();};
 layer.onchange=encoder.onchange=()=>{pauseSpin();changeTexture();};
 let drag=null;
 canvas.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(!e.isPrimary||e.button!==0||!hitsPanorama(e))return;
   const wasSpinning=rotating && !reducedMotion.matches;
   pauseSpin();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
   drag={wasSpinning,id:e.pointerId,x:e.clientX,y:e.clientY,yaw:view.yaw,pitch:view.pitch,moved:false};
@@ -158,7 +175,7 @@ canvas.onpointerup=e=>{
   drag=null;
 };
 canvas.onlostpointercapture=()=>{drag=null;};
-canvas.addEventListener("wheel",e=>{if(view.mode==="erp")return;e.preventDefault();pauseSpin();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0015));},{passive:false});
+canvas.addEventListener("wheel",e=>{if(view.mode==="erp"||!hitsPanorama(e))return;e.preventDefault();pauseSpin();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0015));},{passive:false});
 canvas.onkeydown=e=>{
   const step=.12;
   switch(e.key){
@@ -170,7 +187,13 @@ canvas.onkeydown=e=>{
   }
   e.preventDefault();pauseSpin();redraw();
 };
-new ResizeObserver(()=>redraw()).observe(canvas);
+new ResizeObserver(()=>{updateSphereBounds();redraw();}).observe(canvas);
+for(const button of document.querySelectorAll("[data-preview]")){
+  button.onclick=()=>{
+    layer.value=button.dataset.preview;
+    pauseSpin();setMode("sphere");changeTexture();
+  };
+}
 setMode("sphere");changeTexture();
 
 function refreshExpand(button,expanded){
