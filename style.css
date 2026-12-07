@@ -74,3 +74,8 @@ figcaption{font-size:16px;line-height:1.65;color:#374151;padding-top:12px}.outco
 .task-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:16px auto 4px;font-size:15px}
 
 .model-key{display:flex;justify-content:space-between}.model-key span:first-child{font-weight:700;color:#25292d}
+
+.comparison-list{display:grid;gap:24px}
+.comparison-case h4{margin:0 0 4px}
+.comparison-case a,.comparison-case img{display:block;width:100%;height:auto}
+.comparison-case a{cursor:zoom-in}
