@@ -6,7 +6,10 @@ const loadStatus = document.querySelector("#explorer-status");
 const modes = [...document.querySelectorAll("button[data-mode]")];
 const sceneChoice = document.querySelector("#explorer-scene");
 const textures = new Map();
-const view = {mode:"sphere", yaw:0, pitch:0, zoom:1};
+const globePitch=18*Math.PI/180;
+const cameraDistance=4.8;
+const rayScale=1/Math.sqrt(cameraDistance*cameraDistance-1);
+const view = {mode:"sphere", yaw:0, pitch:globePitch, zoom:1};
 let texture, activeSource, scheduled = false, mapping, frame;
 const lighting=document.createElement("canvas");
 const lightContext=lighting.getContext("2d");
@@ -15,6 +18,39 @@ const wrap = n => ((n % 1) + 1) % 1;
 function redraw(geometry = true) {
   if (geometry) mapping = null;
   if (!scheduled) { scheduled = true; requestAnimationFrame(paint); }
+}
+// Sample the graticule in the same longitude/latitude frame as the ERP texture.
+function sphereArc(latitude,longitude){
+  const points=[];
+  for(let degree=latitude===null?-90:-180;degree<=(latitude===null?90:180);degree+=2){
+    const lat=(latitude??degree)*Math.PI/180,lon=(longitude??degree)*Math.PI/180;
+    points.push([Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)]);
+  }
+  return points;
+}
+const graticule=[
+  ...[-60,-30,0,30,60].map(lat=>sphereArc(lat,null)),
+  ...Array.from({length:8},(_,i)=>sphereArc(null,15+45*i))
+];
+function drawGraticule(w,h){
+  const radius=Math.min(w,h)*.48*view.zoom;
+  const cy=Math.cos(view.yaw),sy=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+  context.save();context.beginPath();
+  for(const arc of graticule){
+    let visible=false;
+    for(const [x,y,z] of arc){
+      const forward=x*sy+z*cy;
+      const depth=y*sp+forward*cp;
+      if(depth<=1/cameraDistance){visible=false;continue;}
+      const scale=radius/(rayScale*(cameraDistance-depth));
+      const px=w/2+scale*(x*cy-z*sy),py=h/2-scale*(y*cp-forward*sp);
+      if(visible)context.lineTo(px,py);else context.moveTo(px,py);
+      visible=true;
+    }
+  }
+  context.lineWidth=1.75;context.strokeStyle="rgba(23,37,51,.24)";context.stroke();
+  context.lineWidth=.8;context.strokeStyle="rgba(255,255,255,.60)";context.stroke();
+  context.restore();
 }
 function paint() {
   scheduled = false;
@@ -30,8 +66,6 @@ function paint() {
     mapping=new Int32Array(w*h);
     const radius=Math.min(w,h)*.48*view.zoom;
     const focal=.5*h/Math.tan((74/view.zoom)*Math.PI/360);
-    // Perspective rays from a camera three radii away, scaled to the projected silhouette.
-    const cameraDistance=3, rayScale=1/Math.sqrt(cameraDistance*cameraDistance-1);
     const shade=view.mode==="sphere"?lightContext.createImageData(w,h):null;
     const sp=Math.sin(view.pitch), cp=Math.cos(view.pitch);
     const width=texture.width, height=texture.height;
@@ -79,6 +113,7 @@ function paint() {
   context.putImageData(frame,0,0);
   if(view.mode==="sphere"){
     context.drawImage(lighting,0,0);
+    drawGraticule(w,h);
   }
   if(view.mode==="erp"){
     const x=ex+ew*wrap(.5+view.yaw/(2*Math.PI)),y=ey+eh*(.5-view.pitch/Math.PI);
@@ -138,7 +173,7 @@ new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;updateSpin();
 document.addEventListener("visibilitychange",updateSpin);
 reducedMotion.addEventListener("change",updateSpin);
 function resetSphere(){
-  Object.assign(view,{yaw:0,pitch:0,zoom:1});
+  Object.assign(view,{yaw:0,pitch:globePitch,zoom:1});
   setMode("sphere");rotating=true;updateSpin();
 }
 document.addEventListener("click",e=>{
