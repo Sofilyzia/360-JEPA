@@ -14,7 +14,6 @@ main{width:min(1440px,calc(100% - 48px))}
 #panorama{width:100%;height:clamp(280px,38vw,475px);display:block;background:radial-gradient(ellipse at center,#293347,#111827 80%);border-radius:8px;cursor:grab;touch-action:none}
 #panorama[data-mode="sphere"]{height:clamp(290px,42vw,520px);background:transparent;filter:drop-shadow(0 5px 5px rgb(23 31 45 / 16%))}
 #panorama:active{cursor:grabbing}#panorama:focus-visible{outline:3px solid #0055aa}
-#explorer-hint,.source-note{margin:7px 0 0;font-size:14px}.source-note{font-size:12px;color:#606875}
 .task-group{max-width:1400px;margin-top:40px}.task-group>h2{display:flex;align-items:baseline;gap:14px;text-align:left;border-bottom:1px solid #ccd0d6;padding-bottom:10px;font-size:clamp(23px,2.8vw,38px)}
 .task-group>h2 small{font-size:.55em;font-variant-numeric:tabular-nums;color:#647089}
 .task-group section{padding:20px 0 24px}.task-group .section-intro{margin:0 0 10px}.task-group h3{text-align:left;font-size:24px;margin:0}
@@ -24,3 +23,38 @@ main{width:min(1440px,calc(100% - 48px))}
 .comparison-case:fullscreen .vertical-wipe,.comparison-case.expanded .vertical-wipe{width:min(100%,calc((100dvh - 130px)*2));margin:auto}
 .comparison-case.expanded{position:fixed;inset:0;z-index:1000}body.has-expanded{overflow:hidden}
 @media(max-width:850px){main{width:calc(100% - 30px)}.comparison-list{grid-template-columns:minmax(0,1fr)}.task-group{margin-top:25px}.teaser{margin-bottom:32px}}
+
+/* Shared controls for the explorer and the paired panoramas. */
+.explorer-bar{gap:12px 20px;margin:16px auto 20px}
+.explorer-bar label,.view-controls label{display:grid;gap:3px;text-align:left;min-width:0;color:#536174;font-size:12px;font-weight:700;line-height:1.35}
+.explorer-bar select,.view-controls select{
+  appearance:none;box-sizing:border-box;max-width:100%;min-height:40px;
+  font:650 15px/1.3 Mulish,Arial,sans-serif;color:#202a3b;
+  border:1px solid #cbd3de;border-radius:10px;padding:8px 34px 8px 13px;
+  background-color:#f7f9fc;
+  background-image:linear-gradient(45deg,transparent 50%,#526179 50%),linear-gradient(135deg,#526179 50%,transparent 50%);
+  background-size:5px 5px;background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-repeat:no-repeat;
+  cursor:pointer
+}
+.explorer-bar select:hover,.view-controls select:hover{background-color:#eff3f8;border-color:#91a0b3}
+.explorer-bar select:focus-visible,.view-controls select:focus-visible,.projection button:focus-visible{outline:2px solid #315e92;outline-offset:3px}
+.view-controls{margin:8px 0 12px}
+.projection{align-self:flex-end;display:inline-flex;flex-wrap:nowrap;gap:2px;padding:3px;background:#edf1f6;border:1px solid #d9dfe8;border-radius:12px}
+.explorer-bar .projection button{border:0;border-radius:9px;background:transparent;font:650 14px/1.3 Mulish,Arial,sans-serif;padding:7px 13px;color:#516075}
+.explorer-bar .projection button[aria-pressed="true"]{background:#23263b;color:white}
+@supports (appearance:base-select){
+  .explorer-bar select,.view-controls select,.explorer-bar select::picker(select),.view-controls select::picker(select){appearance:base-select}
+  .explorer-bar select::picker-icon,.view-controls select::picker-icon{display:none}
+  .explorer-bar select::picker(select),.view-controls select::picker(select){background:white;color:#263145;border:1px solid #d5dce6;border-radius:12px;padding:4px;margin-block:4px;box-shadow:0 8px 24px #1b30431c}
+  .explorer-bar option,.view-controls option{padding:8px 12px;border-radius:7px;font:600 14px/1.35 Mulish,Arial,sans-serif}
+  .explorer-bar option:checked,.view-controls option:checked{background:#e8eef6;color:#203d63}
+  .explorer-bar option:hover,.view-controls option:hover{background:#f0f3f7}
+}
+@media(max-width:650px){
+  .explorer-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  .projection{justify-self:end;max-width:100%}
+  .explorer-bar .projection button{padding:8px 6px;font-size:13px}
+  .view-controls{display:grid;grid-template-columns:1fr 1fr}
+  .explorer-bar select,.view-controls select{width:100%;min-height:42px}
+}
+@media(max-width:355px){.projection{grid-column:1/-1;grid-row:1;justify-self:center}.explorer-bar label:first-child{grid-column:1/-1}}

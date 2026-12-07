@@ -2,7 +2,7 @@ const canvas = document.querySelector("#panorama");
 const context = canvas.getContext("2d");
 const layer = document.querySelector("#layer");
 const encoder = document.querySelector("#encoder");
-const hint = document.querySelector("#explorer-hint");
+const loadStatus = document.querySelector("#explorer-status");
 const modes = [...document.querySelectorAll("button[data-mode]")];
 const sceneChoice = document.querySelector("#explorer-scene");
 const textures = new Map();
@@ -85,6 +85,7 @@ async function changeTexture(){
   const rgb=layer.value==="rgb";
   const key=sceneChoice.value+(rgb?"rgb":encoder.value+"-"+layer.value);
   activeSource=key;
+  loadStatus.hidden=true;
   try{
     if(!textures.has(key)){
       const img=new Image();img.src="assets/explorer/"+key+".webp";
@@ -94,13 +95,12 @@ async function changeTexture(){
       textures.set(key,{width:img.width,height:img.height,pixels:new Uint32Array(ctx.getImageData(0,0,img.width,img.height).data.buffer)});
     }
     if(activeSource===key){texture=textures.get(key);redraw(false);}
-  }catch{if(activeSource===key)hint.textContent="This panorama could not be loaded. Please reload the page.";}
+  }catch{if(activeSource===key){loadStatus.textContent="This panorama could not be loaded. Please reload the page.";loadStatus.hidden=false;}}
 }
 function setMode(mode){
   view.mode=mode;
   canvas.dataset.mode=mode;
   for(const button of modes)button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
-  hint.textContent=mode==="erp"?"Full equirectangular panorama (ERP). Click a point to look in that direction.":mode==="sphere"?"Click to pause, drag to rotate, or scroll to zoom. Click the paused sphere to unfold it. Click outside to reset.":"Drag to look around. Scroll to change the field of view. Click to unfold the panorama.";
   redraw();
 }
 function zoom(factor){view.zoom=clamp(view.zoom*factor,.7,2.25);redraw();}
