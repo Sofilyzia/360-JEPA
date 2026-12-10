@@ -1,7 +1,6 @@
 const canvas = document.querySelector("#panorama");
 const context = canvas.getContext("2d");
 const layer = document.querySelector("#layer");
-const encoder = document.querySelector("#encoder");
 const loadStatus = document.querySelector("#explorer-status");
 const modes = [...document.querySelectorAll("button[data-mode]")];
 const sceneChoice = document.querySelector("#explorer-scene");
@@ -121,24 +120,8 @@ function paint() {
     context.strokeStyle="#172035";context.lineWidth=4;context.stroke();context.strokeStyle="white";context.lineWidth=2;context.stroke();
   }
 }
-function sceneOptions(){
-  return document.getElementById(sceneChoice.value).querySelector('select[data-side="left"]').options;
-}
-function configureScene(){
-  const showPrediction=layer.value!=="rgb";
-  const previousModel=encoder.value;
-  const card=document.getElementById(sceneChoice.value);
-  layer.replaceChildren(new Option("Input (RGB)","rgb"),new Option(card.closest("section").querySelector("h3").textContent,"prediction"));
-  layer.value=showPrediction?"prediction":"rgb";
-  encoder.replaceChildren(...Array.from(sceneOptions()).filter(o=>o.dataset.method!=="input").map(o=>new Option(o.text,o.dataset.method)));
-  encoder.value=[...encoder.options].some(o=>o.value===previousModel)?previousModel:"ours";
-  encoder.disabled=!showPrediction;
-}
-configureScene();
 async function changeTexture(){
-  const rgb=layer.value==="rgb";
-  encoder.disabled=rgb;
-  const key=Array.from(sceneOptions()).find(o=>o.dataset.method===(rgb?"input":encoder.value)).value;
+  const key="assets/explorer-dit360/"+sceneChoice.value+"/"+layer.value+".webp";
   activeSource=key;
   loadStatus.hidden=true;
   try{
@@ -197,8 +180,8 @@ document.addEventListener("click",e=>{
   if(!rotating && !e.target.closest("#panorama,.explorer-bar"))resetSphere();
 });
 for(const button of modes)button.onclick=()=>{pauseSpin();setMode(button.dataset.mode);};
-sceneChoice.onchange=()=>{configureScene();resetSphere();changeTexture();};
-layer.onchange=encoder.onchange=()=>{pauseSpin();changeTexture();};
+sceneChoice.onchange=()=>{resetSphere();changeTexture();};
+layer.onchange=()=>{pauseSpin();changeTexture();};
 let drag=null;
 canvas.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0||!hitsPanorama(e))return;
