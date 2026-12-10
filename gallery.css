@@ -60,7 +60,7 @@ main{width:min(1440px,calc(100% - 48px))}
 .globe-stage #panorama[data-mode="sphere"]{clip-path:circle(var(--hit-radius,0px) at 50% 50%);filter:none}
 
 
-.task-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 20px;width:100%;max-width:1320px;margin:22px auto 44px}
+.task-overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px;width:100%;max-width:1320px;margin:22px auto 44px}
 .task-overview a{display:grid;align-content:start;gap:10px;text-align:center;text-decoration:none;color:#21283a;font:700 clamp(14px,1.23vw,18px)/1.35 Mulish,Arial,sans-serif;border-radius:5px}
 .task-overview img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:contain;border-radius:4px;box-shadow:0 2px 3px #16223128,0 6px 12px -4px #16223140}
 .task-overview a:hover span,.task-overview a:focus-visible span{text-decoration:underline;text-underline-offset:3px}

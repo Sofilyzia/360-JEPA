@@ -121,20 +121,37 @@ function paint() {
     context.strokeStyle="#172035";context.lineWidth=4;context.stroke();context.strokeStyle="white";context.lineWidth=2;context.stroke();
   }
 }
+function sceneOptions(){
+  return document.getElementById(sceneChoice.value).querySelector('select[data-side="left"]').options;
+}
+function configureScene(){
+  const showPrediction=layer.value!=="rgb";
+  const previousModel=encoder.value;
+  const card=document.getElementById(sceneChoice.value);
+  layer.replaceChildren(new Option("Input (RGB)","rgb"),new Option(card.closest("section").querySelector("h3").textContent,"prediction"));
+  layer.value=showPrediction?"prediction":"rgb";
+  encoder.replaceChildren(...Array.from(sceneOptions()).filter(o=>o.dataset.method!=="input").map(o=>new Option(o.text,o.dataset.method)));
+  encoder.value=[...encoder.options].some(o=>o.value===previousModel)?previousModel:"ours";
+  encoder.disabled=!showPrediction;
+}
+configureScene();
 async function changeTexture(){
   const rgb=layer.value==="rgb";
-  const key=sceneChoice.value+(rgb?"rgb":encoder.value+"-"+layer.value);
+  encoder.disabled=rgb;
+  const key=Array.from(sceneOptions()).find(o=>o.dataset.method===(rgb?"input":encoder.value)).value;
   activeSource=key;
   loadStatus.hidden=true;
   try{
     if(!textures.has(key)){
-      const img=new Image();img.src="assets/explorer/"+key+".webp";
+      const img=new Image();img.src=key;
       await img.decode();
       const buffer=document.createElement("canvas");buffer.width=img.width;buffer.height=img.height;
       const ctx=buffer.getContext("2d");ctx.drawImage(img,0,0);
+      if(activeSource!==key)return;
+      if(textures.size>=8)textures.delete(textures.keys().next().value);
       textures.set(key,{width:img.width,height:img.height,pixels:new Uint32Array(ctx.getImageData(0,0,img.width,img.height).data.buffer)});
     }
-    if(activeSource===key){texture=textures.get(key);redraw(false);}
+    if(activeSource===key){texture=textures.get(key);redraw();}
   }catch{if(activeSource===key){loadStatus.textContent="This panorama could not be loaded. Please reload the page.";loadStatus.hidden=false;}}
 }
 function updateSphereBounds(){
@@ -180,7 +197,7 @@ document.addEventListener("click",e=>{
   if(!rotating && !e.target.closest("#panorama,.explorer-bar"))resetSphere();
 });
 for(const button of modes)button.onclick=()=>{pauseSpin();setMode(button.dataset.mode);};
-sceneChoice.onchange=()=>{resetSphere();changeTexture();};
+sceneChoice.onchange=()=>{configureScene();resetSphere();changeTexture();};
 layer.onchange=encoder.onchange=()=>{pauseSpin();changeTexture();};
 let drag=null;
 canvas.onpointerdown=e=>{
