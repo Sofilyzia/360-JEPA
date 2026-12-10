@@ -81,3 +81,9 @@ main{width:min(1440px,calc(100% - 48px))}
 .task-nav a:hover,.task-nav a:focus-visible{background:white;color:#204b78;box-shadow:0 1px 4px #20344b18;text-decoration:none}
 .task-nav a:focus-visible{outline:2px solid #315e92;outline-offset:0}
 @media(max-width:650px){.task-nav{grid-template-columns:1fr;margin:20px auto 28px}.task-nav a{min-height:42px;padding-inline:14px}.task-nav a+a{border-top:1px solid #e1e5ec}}
+
+.hero .authors{max-width:900px;margin-inline:auto}
+.authors sup,.affiliations sup{font-size:.7em}
+.affiliations{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 16px;max-width:820px;margin:9px auto 0;font-size:15px;line-height:1.5}
+.affiliations span{max-width:100%}
+.author-note{margin:7px auto 0;font-size:14px;color:#536174}

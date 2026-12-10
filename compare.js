@@ -38,7 +38,7 @@ function loadComparisonImage(select) {
   if (image.getAttribute("src") !== select.value) image.src = select.value;
   const label = select.selectedOptions[0].textContent;
   const description = label === "GT" ? "Ground truth" : label === "Pseudo-GT" ? "Teacher reference" : label.startsWith("Input") ? label : label + " prediction";
-  image.alt = description + " for " + card.querySelector("h4").textContent;
+  image.alt = description + " · " + card.closest("section").querySelector("h3").textContent;
 }
 const comparisonLoader = new IntersectionObserver(entries => {
   for (const entry of entries) {
