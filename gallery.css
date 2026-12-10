@@ -71,7 +71,7 @@ main{width:min(1440px,calc(100% - 48px))}
 .task-overview a:hover span,.task-overview a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .task-overview a:focus-visible{outline:2px solid #315e92;outline-offset:5px}
 .task-group section[id]{scroll-margin-top:12px}
-@media(max-width:650px){.task-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin:16px auto 26px}.task-overview a{font-size:13px;gap:6px}}
+@media(max-width:920px){.task-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin:16px auto 26px}.task-overview a{font-size:13px;gap:6px}}
 
 .globe-stage:has([data-mode="sphere"]){filter:drop-shadow(2px 6px 5px rgb(30 42 60 / 16%))}
 .task-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:1040px;margin:24px auto 38px;padding:5px;background:#f4f6f9;border:1px solid #dce1e8;border-radius:12px}
