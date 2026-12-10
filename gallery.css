@@ -74,7 +74,7 @@ main{width:min(1440px,calc(100% - 48px))}
 @media(max-width:650px){.task-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin:16px auto 26px}.task-overview a{font-size:13px;gap:6px}}
 
 .globe-stage:has([data-mode="sphere"]){filter:drop-shadow(2px 6px 5px rgb(30 42 60 / 16%))}
-.task-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:1040px;margin:24px auto 38px;padding:5px;background:#f4f6f9;border:1px solid #dce1e8;border-radius:12px}
+.task-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:1040px;margin:24px auto 38px;padding:5px;background:#f4f6f9;border:1px solid #dce1e8;border-radius:12px}
 .task-nav a{display:flex;gap:6px;align-items:center;justify-content:center;position:relative;min-height:44px;padding:8px clamp(10px,1.35vw,20px);border-radius:8px;color:#27334a;font:700 clamp(14px,1.1vw,16px)/1.35 Mulish,Arial,sans-serif;text-decoration:none}
 .task-nav .group-index{margin-right:3px;font-size:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#61728b}
 .task-nav svg{margin-left:0;flex:none;color:#64758b}
@@ -87,3 +87,5 @@ main{width:min(1440px,calc(100% - 48px))}
 .affiliations{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 16px;max-width:820px;margin:9px auto 0;font-size:15px;line-height:1.5}
 .affiliations span{max-width:100%}
 .author-note{margin:7px auto 0;font-size:14px;color:#536174}
+
+@media(min-width:651px) and (max-width:900px){.task-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
