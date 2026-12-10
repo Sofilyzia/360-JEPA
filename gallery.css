@@ -53,7 +53,12 @@ main{width:min(1440px,calc(100% - 48px))}
   .view-controls{display:grid;grid-template-columns:1fr 1fr}
   .explorer-bar select,.view-controls select{width:100%;min-height:42px}
 }
-.explorer-caption{text-align:center;color:#536174;font-size:.85rem;margin:.8rem auto}
+.scene-control{display:grid;gap:3px;min-width:0}
+.scene-picker{display:flex;align-items:stretch;min-width:0;gap:3px}
+.scene-picker #explorer-scene{appearance:none;min-width:0}
+.scene-picker button{padding:0 9px;border-radius:8px;font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:650px){.explorer-bar .scene-control{grid-column:1/-1}.scene-picker select{flex:1}.explorer-bar .projection{grid-column:1;grid-row:2;justify-self:start}.explorer-bar>label{grid-column:2;grid-row:2}}
+@media(max-width:480px){.explorer-bar .projection{grid-column:1/-1;grid-row:3;justify-self:center}.explorer-bar>label{grid-column:1/-1}}
 
 .globe-stage{position:relative;isolation:isolate}
 .globe-stage:has([data-mode="sphere"])::before{content:"";position:absolute;pointer-events:none;left:50%;bottom:0;width:min(42%,260px);height:20px;transform:translate(-50%,36%);background:radial-gradient(ellipse,#24314352 0%,#35435a29 32%,transparent 72%)}

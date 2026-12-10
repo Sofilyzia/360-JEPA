@@ -180,7 +180,19 @@ document.addEventListener("click",e=>{
   if(!rotating && !e.target.closest("#panorama,.explorer-bar"))resetSphere();
 });
 for(const button of modes)button.onclick=()=>{pauseSpin();setMode(button.dataset.mode);};
-sceneChoice.onchange=()=>{resetSphere();changeTexture();};
+function selectScene(){
+  const selectedKey="assets/explorer-dit360/"+sceneChoice.value+"/"+layer.value+".webp";
+  if(activeSource!==selectedKey || !loadStatus.hidden)changeTexture();
+}
+sceneChoice.addEventListener("input",selectScene);
+sceneChoice.addEventListener("change",selectScene);
+for(const button of document.querySelectorAll("[data-scene-step]")){
+  button.addEventListener("click",()=>{
+    const count=sceneChoice.options.length;
+    sceneChoice.selectedIndex=(sceneChoice.selectedIndex+Number(button.dataset.sceneStep)+count)%count;
+    selectScene();
+  });
+}
 layer.onchange=()=>{pauseSpin();changeTexture();};
 let drag=null;
 canvas.onpointerdown=e=>{
