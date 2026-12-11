@@ -89,3 +89,8 @@ main{width:min(1440px,calc(100% - 48px))}
 .author-note{margin:7px auto 0;font-size:14px;color:#536174}
 
 @media(min-width:651px) and (max-width:900px){.task-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.institution-logos{display:grid;gap:15px;margin:22px auto}
+.institution-logos>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 25px}
+.institution-logos img{display:block;width:auto;height:36px;max-width:100%;object-fit:contain}
+@media(max-width:650px){.institution-logos{gap:12px;margin:18px auto}.institution-logos>div{gap:10px 15px}.institution-logos img{height:27px}}
